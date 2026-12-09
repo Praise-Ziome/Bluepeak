@@ -44,3 +44,49 @@ if (form) {
   document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 760) setOpen(false); });
 })();
+
+// Scroll animations: reveal on scroll + reading-progress bar
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  function update() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+
+  if (!('IntersectionObserver' in window)) return;
+  var sel = '.eyebrow,.h-lg,.h-md,.lead,.folio-actions,.stats>div,.card,.pills li,.feature,.sub,.sub-note,.work-card,.skills>div,.about-grid>div:first-child,.traits li,.cta,.footer-grid>div';
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      // Clean up afterwards so hover transitions work normally
+      el.addEventListener('transitionend', function done(e) {
+        if (e.propertyName !== 'opacity') return;
+        el.classList.remove('reveal', 'in');
+        el.style.removeProperty('--d');
+        el.removeEventListener('transitionend', done);
+      });
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  document.querySelectorAll(sel).forEach(function (el) {
+    if (el.closest('.hero')) return;
+    var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty('--d', (sibs % 4) * 90 + 'ms');
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();
