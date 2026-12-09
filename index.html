@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BluePeak Solutions | Technology made accessible</title>
 <meta name="description" content="Computer repairs, Wi-Fi, websites and printing for individuals, students and small businesses across Zimbabwe.">
-<link rel="icon" href="logo.jpg">
+<link rel="icon" href="assets/images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -28,14 +28,18 @@
 </svg>
 
 <section class="hero" id="top">
-  <header class="container nav">
-    <a class="brand" href="#top"><img src="logo.jpg" alt="BluePeak Solutions logo"><span>BluePeak Solutions</span></a>
-    <nav class="nav-links" aria-label="Main">
+  <header class="container nav" id="site-nav">
+    <a class="brand" href="#top"><img src="assets/images/logo.jpg" alt="BluePeak Solutions logo"><span>BluePeak Solutions</span></a>
+    <nav class="nav-links" id="nav-menu" aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#portfolio">Our work</a>
+      <a href="#about">About us</a>
       <a href="#who">Who we help</a>
       <a href="#contact">Contact</a>
+      <a class="menu-cta" href="https://wa.me/263717678562" target="_blank" rel="noopener">WhatsApp us</a>
     </nav>
     <a class="btn btn-primary" href="https://wa.me/263717678562" target="_blank" rel="noopener">WhatsApp us</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
   </header>
 
   <div class="container hero-grid">
@@ -48,7 +52,7 @@
         <a class="btn btn-ghost" href="#services">See services<svg class="ic ic-sm"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <img class="hero-logo" src="logo.jpg" alt="BluePeak Solutions emblem">
+    <img class="hero-logo" src="assets/images/logo.jpg" alt="BluePeak Solutions emblem">
   </div>
 </section>
 
@@ -141,6 +145,66 @@
   </ul>
 </section>
 
+<section class="folio" id="portfolio">
+  <div class="container">
+    <p class="eyebrow">Our work</p>
+    <h2 class="h-lg wide">Websites and digital tools, built with care.</h2>
+    <p class="lead">We design and build clean, responsive websites that put clarity, accessibility and craft first. From front-end development to thoughtful interface design, we help small teams and businesses ship work they’re proud of.</p>
+    <div class="folio-actions">
+      <a class="btn btn-dark" href="#work">View projects</a>
+      <a class="btn btn-outline" href="#contact">Start a project</a>
+    </div>
+    <dl class="stats">
+      <div><dt>15+</dt><dd>Projects shipped</dd></div>
+      <div><dt>3 yrs</dt><dd>Building for the web</dd></div>
+      <div><dt>100%</dt><dd>Responsive by default</dd></div>
+    </dl>
+
+    <h3 class="sub" id="work">Featured work</h3>
+    <article class="feature">
+      <div class="thumb"><img src="assets/images/aquasense.png" alt="Smart AquaSense Dashboard preview" loading="lazy"></div>
+      <div class="feature-body">
+        <p class="tags"><span>Front-end development</span><span>UI design</span></p>
+        <h4>Smart AquaSense Dashboard</h4>
+        <p>A modern, responsive IoT dashboard for aquaculture monitoring with real-time visualization of water-quality metrics including temperature, pH and turbidity. Designed for clarity at a glance and built for performance on every screen size.</p>
+        <ul class="meta"><li>Real-time charts · Responsive UI · Accessible</li><li>IoT data viz · Lighthouse 98 · WCAG AA</li></ul>
+        <a class="btn btn-primary" href="#">View project</a>
+      </div>
+    </article>
+
+    <div class="sub-row"><div><h3 class="sub">Recent work</h3><p class="sub-note">A small selection of recent builds spanning dashboards, utilities and product UI mockups.</p></div><a class="more" href="#">See more projects<svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+    <div class="work">
+      <article class="work-card"><div class="thumb"><img src="assets/images/roumark.png" alt="Roumark Construction Website screenshot" loading="lazy"></div><h4>Roumark Construction Website</h4><p>A modern website concept designed to improve trust, clarity and lead generation for a construction business.</p><a href="#">View case study<svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></article>
+      <article class="work-card"><div class="thumb"><img src="assets/images/kariba-outboard.png" alt="Kariba Outboard Tech Website screenshot" loading="lazy"></div><h4>Kariba Outboard Tech Website</h4><p>A modern website concept designed to showcase marine engine services and build trust with boat owners, lodges and marine operators on Lake Kariba.</p><a href="#">View case study<svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></article>
+      <article class="work-card"><div class="thumb"><img src="assets/images/view-lodge.png" alt="View Lodge Website screenshot" loading="lazy"></div><h4>View Lodge Website</h4><p>A modern luxury lodge website concept featuring elegant hospitality UI, scenic visuals and a clean booking-focused experience.</p><a href="#">View case study<svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></article>
+    </div>
+
+    <h3 class="sub">What we bring</h3>
+    <div class="skills">
+      <div><h4>Web Development</h4><p>HTML5, CSS3, JavaScript, React fundamentals, responsive layouts and accessible markup.</p></div>
+      <div><h4>UI / UX Design</h4><p>Figma, wireframing, design systems, typography and mobile-first interaction design.</p></div>
+      <div><h4>IT &amp; Systems</h4><p>Hardware troubleshooting, networking and a methodical approach to debugging.</p></div>
+      <div><h4>Tools &amp; Workflow</h4><p>Git &amp; GitHub, VS Code, Chrome DevTools, Notion and clean component-driven workflows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div>
+      <p class="eyebrow">About us</p>
+      <h2 class="h-md left">A small team that cares about the details.</h2>
+      <p>BluePeak brings together web development, interface design and IT support under one roof. Whether it’s a Wi-Fi router, a printed CV or a full business website, we handle it with the same care.</p>
+      <p>We work with individuals, students and businesses across Zimbabwe, and we keep things simple: clear communication, practical advice and work that’s built to last.</p>
+    </div>
+    <ul class="traits">
+      <li><strong>Range of skills.</strong> Web development, UI/UX design and IT support in one team.</li>
+      <li><strong>Practical experience.</strong> Client work shipped across dashboards, marketing sites and product UI.</li>
+      <li><strong>Easy to work with.</strong> Clear communication, shared workflows and quick replies.</li>
+    </ul>
+  </div>
+</section>
+
 <section class="cta-section" id="contact">
   <div class="container">
     <div class="cta">
@@ -151,6 +215,13 @@
         <a class="tile" href="https://wa.me/263776840680" target="_blank" rel="noopener"><svg class="ic ic-lg"><use href="#i-chat"/></svg><span class="tile-label">WhatsApp</span><span class="tile-value">+263 77 684 0680</span></a>
         <a class="tile" href="mailto:infobluepeaksolutions@proton.me"><svg class="ic ic-lg"><use href="#i-mail"/></svg><span class="tile-label">Email</span><span class="tile-value">infobluepeaksolutions@proton.me</span></a>
       </div>
+      <form class="form" id="contact-form">
+        <p class="form-intro">Prefer to write it down? Tell us about your project or the problem you need solved.</p>
+        <label>Name<input name="name" type="text" placeholder="Your name" required></label>
+        <label>Email<input name="email" type="email" placeholder="your@email.com" required></label>
+        <label class="full">Message<textarea name="message" rows="4" placeholder="Tell us what you need…" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
       <p class="loc"><svg class="ic"><use href="#i-pin"/></svg>Serving clients across Zimbabwe</p>
     </div>
   </div>
@@ -159,7 +230,7 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand" href="#top"><img src="logo.jpg" alt="BluePeak Solutions logo"><span>BluePeak Solutions</span></a>
+      <a class="brand" href="#top"><img src="assets/images/logo.jpg" alt="BluePeak Solutions logo"><span>BluePeak Solutions</span></a>
       <p class="foot-desc">Technology made accessible for individuals, students and small businesses.</p>
     </div>
     <div>
@@ -175,6 +246,8 @@
     <div>
       <h4>Company</h4>
       <ul>
+        <li><a href="#portfolio">Our work</a></li>
+        <li><a href="#about">About us</a></li>
         <li><a href="#who">Who we help</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="#top" data-top>Back to top</a></li>
@@ -195,6 +268,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>
