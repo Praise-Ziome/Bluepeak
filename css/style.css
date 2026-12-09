@@ -248,3 +248,13 @@ img{display:block;max-width:100%}
   .footer li{line-height:36px}
 }
 @media (max-width:380px){.hero h1{font-size:38px}.h-lg{font-size:30px}.cta h2{font-size:30px}}
+
+/* ---- Hero fills the visible screen (incl. mobile webviews) ---- */
+.hero{min-height:100vh;min-height:100svh}
+@media (max-width:760px){
+  .hero{min-height:100vh;min-height:100svh}
+  .hero-grid{gap:28px;padding:8px 0 32px;justify-content:center}
+  .hero h1{font-size:40px}
+  .hero-logo{width:auto;max-width:100%;height:clamp(140px,24svh,300px);aspect-ratio:1/1;align-self:center;border-radius:28px}
+}
+@media (max-width:380px){.hero h1{font-size:36px}}
