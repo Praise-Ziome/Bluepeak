@@ -271,3 +271,47 @@ img{display:block;max-width:100%}
 .reveal.in{opacity:1;transform:none}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#2a6a9c,#cfd6df);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hero-copy>*,.hero-logo{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---- Services explorer ---- */
+.svc-layout{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start;margin-top:56px}
+.svc-tabs{display:flex;flex-direction:column;gap:12px;position:sticky;top:24px}
+.svc-tab{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;text-align:left;font:inherit;color:#0a1a30;background:#fff;border:1px solid #dfe5ec;border-radius:20px;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.svc-tab:hover{transform:translateX(3px);border-color:#c5d3e2}
+.svc-tab .icon-box{width:46px;height:46px;border-radius:12px;color:#1f5a8c;background:#e9eef3;box-shadow:none}
+.svc-tab .icon-box .ic{width:22px;height:22px}
+.svc-tab b{display:block;font-size:17px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.svc-tab small{display:block;margin-top:2px;font-size:14px;color:#6b7b90}
+.svc-tab[aria-selected="true"]{color:#fff;border-color:transparent;transform:none;background:linear-gradient(145deg,#14487f 0%,#0a2447 60%,#06142b 100%);box-shadow:0 14px 34px rgba(8,34,70,.28)}
+.svc-tab[aria-selected="true"] small{color:#aebfd8}
+.svc-tab[aria-selected="true"] .icon-box{color:#fff;background:rgba(255,255,255,.12)}
+.svc-tab:focus-visible{outline:2px solid #1f5a8c;outline-offset:3px}
+.svc-panel{padding:44px;background:#fff;border:1px solid #dfe5ec;border-radius:28px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.svc-panel[hidden]{display:none}
+.svc-head h3{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
+.svc-head p{max-width:560px;margin-top:12px;font-size:17px;line-height:27px;color:#52627a}
+.svc-note{margin-top:20px;padding:14px 18px;border-radius:14px;background:#eef3f8;font-size:15px;line-height:23px;color:#42536b}
+.svc-group{margin-top:36px}
+.svc-group h4{padding-bottom:14px;border-bottom:1px solid #e3e9f0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1f5a8c}
+.svc-group ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin-top:20px}
+.svc-group.solo ul{margin-top:0}
+.svc-panel li{position:relative;padding-left:28px;font-size:16px;line-height:24px;color:#42536b}
+.svc-panel li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;background:#2a6a9c;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.svc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:40px;padding-top:32px;border-top:1px solid #e3e9f0}
+.svc-cta .btn{height:54px;font-size:15px}
+.svc-cta span{font-size:15px;color:#6b7b90}
+@media (max-width:1100px){.svc-layout{grid-template-columns:300px 1fr}.svc-panel{padding:32px}.svc-group ul{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .svc-layout{grid-template-columns:1fr;gap:20px;margin-top:36px}
+  .svc-tabs{position:static;flex-direction:row;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(-1*var(--gut));padding:4px var(--gut) 8px;scrollbar-width:none}
+  .svc-tabs::-webkit-scrollbar{display:none}
+  .svc-tab{flex:0 0 auto;width:auto;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;scroll-snap-align:start}
+  .svc-tab:hover{transform:none}
+  .svc-tab .icon-box{width:36px;height:36px;border-radius:50%}
+  .svc-tab .icon-box .ic{width:18px;height:18px}
+  .svc-tab b{font-size:15px;white-space:nowrap}
+  .svc-tab small{display:none}
+  .svc-group ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){.svc-panel{padding:26px 22px;border-radius:22px}.svc-head h3{font-size:28px}.svc-group ul{grid-template-columns:1fr;gap:10px}.svc-cta .btn{width:100%}}
