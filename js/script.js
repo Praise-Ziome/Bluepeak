@@ -65,7 +65,7 @@ if (form) {
   update();
 
   if (!('IntersectionObserver' in window)) return;
-  var sel = '.eyebrow,.h-lg,.h-md,.lead,.folio-actions,.stats>div,.card,.pills li,.feature,.sub,.sub-note,.work-card,.skills>div,.about-grid>div:first-child,.traits li,.cta,.footer-grid>div';
+  var sel = '.eyebrow,.svc-layout,.h-lg,.h-md,.lead,.folio-actions,.stats>div,.card,.pills li,.feature,.sub,.sub-note,.work-card,.skills>div,.about-grid>div:first-child,.traits li,.cta,.footer-grid>div';
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
@@ -88,5 +88,38 @@ if (form) {
     el.style.setProperty('--d', (sibs % 4) * 90 + 'ms');
     el.classList.add('reveal');
     io.observe(el);
+  });
+})();
+
+// Services explorer (tabs)
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.svc-tab'));
+  if (!tabs.length) return;
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    if (window.matchMedia('(max-width:900px)').matches) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = null;
+      if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      else if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (k === 'Home') n = tabs[0];
+      else if (k === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+  document.querySelectorAll('[data-tab]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.getElementById('tab-' + a.getAttribute('data-tab'));
+      if (t) select(t);
+    });
   });
 })();
